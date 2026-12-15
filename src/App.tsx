@@ -2,9 +2,10 @@
 
 type ClassInfo = { id: string; title: string; ages: string; description: string; schedule: string; category: string; image: string };
 type Artwork = { id: string; title: string; medium: string; category: string; image: string };
-type Portfolio = { classes: ClassInfo[]; artworks: Artwork[] };
+type Category = { id: string; name: string };
+type Portfolio = { classes: ClassInfo[]; artworks: Artwork[]; categories: Category[]; profile: { artistImage: string } };
 const API = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '');
-const filters = ['All work', 'Painting', 'Drawing', 'Student work'];
+
 
 export default function App() {
   const [data, setData] = useState<Portfolio | null>(null);
@@ -44,6 +45,9 @@ export default function App() {
     } catch (error) { setStatus(error instanceof Error ? error.message : 'Unable to connect. Please try again.'); }
     finally { setSending(false); }
   }
+  const filters = ['All work', ...(data?.categories?.map(category => category.name) || [])];
+  const artistPhoto = data?.profile?.artistImage;
+  const portraitStyle = artistPhoto ? { backgroundImage: 'url(' + JSON.stringify(artistPhoto) + ')', backgroundSize: 'cover', backgroundPosition: 'center' } : undefined;
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="portfolio-header">
@@ -64,7 +68,7 @@ export default function App() {
         </div>
         <div className="hero-art">
           <div className="watercolour-wash" aria-hidden="true"/>
-          <div className="arched-frame"><div className="studio-collage" role="img" aria-label="Art studio collage: colourful paintbrushes, an artist at an easel, a framed landscape, and a teacher guiding a student"><div className="collage-column"><div className="collage-tile brushes-tile"/><div className="collage-tile landscape-tile"/></div><div className="collage-column"><div className="collage-tile artist-tile"/><div className="collage-tile lesson-tile"/></div></div></div>
+          <div className="arched-frame"><div className="studio-collage" role="img" aria-label="Art studio collage: colourful paintbrushes, an artist at an easel, a framed landscape, and a teacher guiding a student"><div className="collage-column"><div className="collage-tile brushes-tile"/><div className="collage-tile landscape-tile"/></div><div className="collage-column"><div className="collage-tile artist-tile" style={portraitStyle}/><div className="collage-tile lesson-tile"/></div></div></div>
           <span className="vertical-label">IMAGINATION HAS NO AGE LIMIT</span>
           <div className="art-sticker"><div>made<br/>with <em>heart<br/>&amp; curiosity</em><span aria-hidden="true">♡</span></div></div>
         </div>
@@ -74,7 +78,7 @@ export default function App() {
       <section id="about" className="about section studio-story" aria-labelledby="story-heading">
         <div className="story-visual">
           <span className="image-side-note">A LIFE IN COLOUR, A LOVE FOR TEACHING</span>
-          <div className="story-portrait" role="img" aria-label="An artist painting at an easel in a sunlit studio"/>
+          <div className="story-portrait" style={portraitStyle} role="img" aria-label={artistPhoto ? 'Saman Srikantha, artist and art teacher' : 'An artist painting at an easel in a sunlit studio'}/>
           <div className="story-detail" role="img" aria-label="A framed countryside landscape painting"/>
           <span className="story-image-caption">From the studio, with a little heart.</span>
         </div>
@@ -124,12 +128,13 @@ export default function App() {
         <form className="inquiry-card" onSubmit={submit} aria-labelledby="inquiry-heading"><div className="form-heading"><h3 id="inquiry-heading">Let’s make a connection.</h3><span aria-hidden="true">↗</span></div><p className="form-intro">A few details, and we can take it from here.</p><div className="form-row"><label>Your name<input name="name" autoComplete="name" required maxLength={100} placeholder="Your name"/></label><label>Email address<input type="email" name="email" autoComplete="email" required maxLength={254} placeholder="you@example.com"/></label></div><label>I’m interested in<select name="classId" value={selectedClass} onChange={e => setSelectedClass(e.target.value)}><option value="">A little of everything / general inquiry</option>{data?.classes.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}</select></label><label>A little about you<textarea name="message" required minLength={10} maxLength={3000} rows={4} placeholder="Tell me what you’d like to explore…"/></label><button className="button" disabled={sending} type="submit">{sending ? 'Sending…' : 'Send your inquiry'} <span>↗</span></button><p className="form-status" role="status">{status}</p><span className="form-note">Just a conversation to start. No experience needed.</span></form>
       </section>
     </main>
-    <footer className="studio-footer"><div className="footer-main"><div><a href="#main" className="artist-brand">SAMAN SRIKANTHA<small>ARTIST &amp; ART TEACHER</small></a><p>Original art. Shared knowledge.<br/>A little more colour in the everyday.</p></div><div className="footer-links"><span>EXPLORE THE STUDIO</span><a href="#gallery">Art Gallery ↗</a><a href="#classes">Classes ↗</a><a href="#about">The Story ↗</a></div><div className="footer-invitation"><span aria-hidden="true">✳</span><h3>There’s an artist<br/><em>in all of us.</em></h3><a href="#contact" className="text-link">Let’s find yours <span>↗</span></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Saman Srikantha</span><span>MADE WITH HEART &amp; CURIOSITY</span><a href="#main">Back to top ↑</a></div></footer>
+    <footer className="studio-footer"><div className="footer-main"><div><a href="#main" className="artist-brand">SAMAN SRIKANTHA<small>ARTIST &amp; ART TEACHER</small></a><p>Original art. Shared knowledge.<br/>A little more colour in the everyday.</p></div><div className="footer-links"><span>EXPLORE THE STUDIO</span><a href="#gallery">Art Gallery ↗</a><a href="#classes">Classes ↗</a><a href="#about">The Story ↗</a></div><div className="footer-invitation"><span aria-hidden="true">✳</span><h3>There’s an artist<br/><em>in all of us.</em></h3><a href="#contact" className="text-link">Let’s find yours <span>↗</span></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Saman Srikantha</span><span>MADE WITH HEART &amp; CURIOSITY</span><div className="footer-utilities"><a href="/admin">Studio admin</a><a href="#main">Back to top ↑</a></div></div></footer>
     <dialog ref={artworkDialog} className="artwork-dialog" aria-labelledby="artwork-dialog-title" onClose={() => setSelectedArtwork(null)} onClick={event => { if (event.target === event.currentTarget) setSelectedArtwork(null); }}>
       {selectedArtwork && <><button autoFocus className="dialog-close" aria-label="Close artwork preview" onClick={() => setSelectedArtwork(null)}>Close <span>×</span></button><img src={selectedArtwork.image} alt={selectedArtwork.title}/><div className="dialog-caption"><div><p className="eyebrow">{selectedArtwork.category}</p><h2 id="artwork-dialog-title">{selectedArtwork.title}</h2></div><span>{selectedArtwork.medium}</span></div></>}
     </dialog>
   </>;
 }
+
 
 
 

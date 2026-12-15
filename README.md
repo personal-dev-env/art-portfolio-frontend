@@ -1,4 +1,4 @@
-# Saman Srikantha — artist portfolio
+﻿# Saman Srikantha — artist portfolio
 
 Independent React + TypeScript + Vite application. Requires Node.js 22+.
 
@@ -10,7 +10,7 @@ npm run dev
 
 On PowerShell use `Copy-Item .env.example .env`. Open http://localhost:5173 and run the backend separately on port 4000.
 
-`npm run build` checks TypeScript and builds to `dist/`. `npm run preview` previews that build locally. Set `VITE_API_URL` to your deployed backend URL **before building**. Deploy `dist/` to any static host. For a local preview, add `http://localhost:4173` to the backend's comma-separated `FRONTEND_ORIGIN` setting.
+`npm run build` checks TypeScript and builds to `dist/`. `npm run preview` previews that build locally. Set `VITE_API_URL` to your deployed backend URL **before building**. Deploy `dist/` to any static host. The backend allows CORS requests from all origins, including the local preview server.
 
 ## Customization
 
@@ -18,4 +18,16 @@ Edit `src/App.tsx` for the teacher biography and page copy. `src/styles.css` pro
 
 The gallery supports category filters and artwork previews in a native modal dialog. Use Escape, the close button, or the backdrop to dismiss a preview. Class inquiry links preselect the requested class, and the contact form saves inquiries through the API with error and success feedback. Classes and the gallery include loading, empty, and retry states. An inquiry is a request, not a confirmed booking.
 
+## Studio admin
+
+Open `/admin` (or the Studio admin footer link) to sign in. Use `ADMIN_USERNAME` and `ADMIN_PASSWORD` from the **backend** `.env` file. The local configuration uses the `admin` username. Do not put the admin password or Cloudinary credentials in this frontend or in `VITE_` variables.
+
+The admin workspace supports uploading/replacing/removing the artist portrait, creating categories, uploading artwork to a selected category, and deleting artwork or empty categories. Categories automatically appear as public gallery filters. The portrait appears in the hero collage and story section. Use a centred vertical portrait for the best crop. Upload JPEG, PNG, or WebP files, up to 10 MB and 25 megapixels; processing and Cloudinary storage happen through authenticated backend endpoints. Each upload publishes immediately. Deletion prompts ask for confirmation.
+
+Sessions last up to eight hours. The session token and expiration are saved in local storage so refreshing or reopening the page keeps you signed in. Expired or server-rejected sessions are cleared automatically. Sign out removes the stored session, revokes it server-side, and signs out other open admin tabs. Passwords are never saved in local storage. If browser storage is unavailable, the session works in memory until refresh. Reload the public portfolio to see changes made in another tab. Uploaded image files are held in memory during processing; MongoDB stores records and Cloudinary stores the images.
+
+Configure your static host to serve `index.html` for `/admin` and unknown application paths (SPA fallback). Both `/` and `/admin` use the same Vite build. A server restart clears admin sessions, and the current API is designed for a single instance.
+
 This folder is ready to be the root of its own repository. It does not depend on files outside this folder.
+
+
