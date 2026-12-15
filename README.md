@@ -10,7 +10,7 @@ npm run dev
 
 On PowerShell use `Copy-Item .env.example .env`. Open http://localhost:5173 and run the backend separately on port 4000.
 
-`npm run build` checks TypeScript and builds to `dist/`. `npm run preview` previews that build locally. Set `VITE_API_URL` to your deployed backend URL **before building**. Deploy `dist/` to any static host. The backend allows CORS requests from all origins, including the local preview server.
+`npm run build` checks TypeScript and builds to `dist/`. `npm run preview` previews that build locally. Set `VITE_API_URL` **before building** to override the backend URL. If it is missing, empty, or whitespace-only, the public portfolio and admin use `https://art-portfolio-backend-two.vercel.app`. For local backend development, set `VITE_API_URL=http://localhost:4000`. Deploy `dist/` to any static host. The backend allows CORS requests from all origins, including the local preview server.
 
 ## Customization
 

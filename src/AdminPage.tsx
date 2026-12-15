@@ -1,11 +1,11 @@
 ﻿import { useEffect, useState, type FormEvent } from 'react';
 import './admin.css';
+import { API } from './api';
 import { adminSessionKey, readAdminSession, saveAdminSession, type AdminSession } from './adminSession';
 
 type Category = { id: string; name: string };
 type Artwork = { id: string; title: string; medium: string; category: string; categoryId?: string; image: string };
 type Content = { categories: Category[]; artworks: Artwork[]; profile: { artistImage: string } };
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '');
 
 function ImagePicker({ file, onChange, label }: { file: File | null; onChange: (file: File | null) => void; label: string }) {
   const [preview, setPreview] = useState('');

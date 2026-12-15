@@ -4,7 +4,7 @@ type ClassInfo = { id: string; title: string; ages: string; description: string;
 type Artwork = { id: string; title: string; medium: string; category: string; image: string };
 type Category = { id: string; name: string };
 type Portfolio = { classes: ClassInfo[]; artworks: Artwork[]; categories: Category[]; profile: { artistImage: string } };
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '');
+import { API } from './api';
 
 
 export default function App() {
@@ -134,6 +134,7 @@ export default function App() {
     </dialog>
   </>;
 }
+
 
 
 
