@@ -26,8 +26,11 @@ The admin workspace supports uploading/replacing/removing the artist portrait, c
 
 Sessions last up to eight hours. The session token and expiration are saved in local storage so refreshing or reopening the page keeps you signed in. Expired or server-rejected sessions are cleared automatically. Sign out removes the stored session, revokes it server-side, and signs out other open admin tabs. Passwords are never saved in local storage. If browser storage is unavailable, the session works in memory until refresh. Reload the public portfolio to see changes made in another tab. Uploaded image files are held in memory during processing; MongoDB stores records and Cloudinary stores the images.
 
-Configure your static host to serve `index.html` for `/admin` and unknown application paths (SPA fallback). Both `/` and `/admin` use the same Vite build. A server restart clears admin sessions, and the current API is designed for a single instance.
+Configure your static host to serve `index.html` for `/admin` and unknown application paths (SPA fallback). Both `/` and `/admin` use the same Vite build. The backend stores admin sessions in MongoDB so they survive server restarts and work across Vercel instances. The included `vercel.json` selects Vite, builds with `npm run build`, serves `dist`, and rewrites application paths to `index.html`, including direct visits and refreshes at `/admin` and `/admin/`.
+
+For Vercel, set the frontend project's Root Directory to the directory containing this `package.json` and `vercel.json`: `.` for a frontend-only repository, or `frontend` for the full workspace. Commit and push `vercel.json` to the frontend repository and redeploy the **frontend** project. Deploying only the backend does not apply frontend routing changes. The configuration file belongs in the project root, outside `dist`. See [Vercel's Vite SPA routing documentation](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas).
 
 This folder is ready to be the root of its own repository. It does not depend on files outside this folder.
+
 
 
