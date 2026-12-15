@@ -3,12 +3,12 @@
 type ClassInfo = { id: string; title: string; ages: string; description: string; schedule: string; category: string; image: string };
 type Artwork = { id: string; title: string; medium: string; category: string; image: string };
 type Category = { id: string; name: string };
-type Portfolio = { classes: ClassInfo[]; artworks: Artwork[]; categories: Category[]; profile: { artistImage: string } };
+export type Portfolio = { classes: ClassInfo[]; artworks: Artwork[]; categories: Category[]; profile: { artistImage: string } };
 import { API } from './api';
 
 
-export default function App() {
-  const [data, setData] = useState<Portfolio | null>(null);
+export default function App({ initialPortfolio = null }: { initialPortfolio?: Portfolio | null } = {}) {
+  const [data, setData] = useState<Portfolio | null>(initialPortfolio);
   const [loadError, setLoadError] = useState(false);
   const [filter, setFilter] = useState('All work');
   const [menu, setMenu] = useState(false);
@@ -63,7 +63,7 @@ export default function App() {
         <div className="hero-copy">
           <p className="eyebrow"><svg className="paint-stroke" viewBox="0 0 70 16" aria-hidden="true"><path d="M2 8C9 2 38 3 65 7L47 8L67 10L39 10L56 12C30 11 8 16 2 8Z" fill="currentColor"/><path d="M12 5L61 6M19 12L57 11" stroke="currentColor" strokeWidth=".6"/></svg>A COLOUR. A WORLD OF POSSIBILITY.</p>
           <h1 id="hero-heading">Every great artist<br className="desktop-break"/> starts with a little<br className="desktop-break"/> <em>curiosity.</em></h1>
-          <p className="intro">The fine art portfolio and teaching studio of Saman Srikantha.<br className="intro-break"/> Nurturing creative expression through original art and<br className="intro-break"/> immersive classes.</p>
+          <p className="intro">Saman Srikantha — artist and art teacher with 35 years of experience. Discover original artwork and art classes shaped by a lifetime of drawing, painting, and teaching.</p>
           <div className="hero-actions"><a className="button" href="#classes">Explore Classes <span>↗</span></a><a className="text-link" href="#gallery">View Gallery <span>→</span></a></div>
         </div>
         <div className="hero-art">
@@ -78,19 +78,20 @@ export default function App() {
       <section id="about" className="about section studio-story" aria-labelledby="story-heading">
         <div className="story-visual">
           <span className="image-side-note">A LIFE IN COLOUR, A LOVE FOR TEACHING</span>
-          <div className="story-portrait" style={portraitStyle} role="img" aria-label={artistPhoto ? 'Saman Srikantha, artist and art teacher' : 'An artist painting at an easel in a sunlit studio'}/>
+          <div className="story-portrait" role={artistPhoto ? undefined : 'img'} aria-label={artistPhoto ? undefined : 'An artist painting at an easel in a sunlit studio'}>{artistPhoto && <img src={artistPhoto} alt="Saman Srikantha, artist and art teacher with 35 years of experience" width={450} height={550} loading="lazy"/>}</div>
           <div className="story-detail" role="img" aria-label="A framed countryside landscape painting"/>
           <span className="story-image-caption">From the studio, with a little heart.</span>
         </div>
         <div className="story-copy">
           <p className="eyebrow"><span className="section-dash"/> THE ARTIST &amp; THE TEACHER</p>
-          <h2 id="story-heading">A life made richer<br/>by <em>making art.</em></h2>
-          <p className="story-lead">Hello, I’m Saman. An artist, a teacher, and a firm believer that creativity belongs to everyone.</p>
-          <p>For me, a painting begins with noticing: the way light falls across a room, a colour that catches your eye, a quiet moment worth keeping. My studio is a place to follow those small discoveries.</p>
+          <h2 id="story-heading">Saman Srikantha.<br/><em>A life in art.</em></h2>
+          <p className="story-lead">I’m Saman Srikantha, an artist and art teacher with 35 years of teaching experience. I believe creativity belongs to everyone.</p>
+          <p>I previously served as the main artist for <strong>Mihira</strong> and <strong>Budusarana</strong> newspapers. That experience in art and visual storytelling continues to shape my creative practice and the way I teach.</p>
           <p>In my classes, that same curiosity comes first. We build practical skills, explore different materials, and make space for your own way of seeing. You don’t need to know where to begin. We’ll find that first mark together.</p>
           <div className="story-signoff"><span className="artist-signature">Saman Srikantha</span><span>ARTIST. TEACHER. ALWAYS A STUDENT.</span></div>
           <a href="#contact" className="text-link">A conversation is a lovely place to start <span>↗</span></a>
         </div>
+        <div className="artist-credentials" aria-label="Saman Srikantha’s experience"><div><strong>35 years</strong><span>OF ART TEACHING EXPERIENCE</span></div><div><strong>Mihira</strong><span>FORMER MAIN ARTIST · NEWSPAPER</span></div><div><strong>Budusarana</strong><span>FORMER MAIN ARTIST · NEWSPAPER</span></div></div>
         <div className="creative-process" aria-label="Our creative approach">
           <div><span className="process-number">01</span><div><h3>Learn to look.</h3><p>Find inspiration in the everyday.</p></div></div>
           <div><span className="process-number">02</span><div><h3>Make a little mess.</h3><p>Explore materials. Follow an idea.</p></div></div>

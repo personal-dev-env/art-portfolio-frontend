@@ -36,7 +36,7 @@
 .studio-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:6px;position:relative}
 .collage-column{min-width:0;display:grid;grid-template-rows:40% 60%;gap:6px}
 .collage-column:nth-child(2){grid-template-rows:47% 53%}
-.collage-tile{background-image:url('/images/studio-collage.png');background-repeat:no-repeat;background-size:200% 200%;min-height:0}
+.collage-tile{background-image:url('/images/studio-collage.webp');background-repeat:no-repeat;background-size:200% 200%;min-height:0}
 .brushes-tile{background-position:left top}
 .artist-tile{background-position:right top}
 .landscape-tile{background-position:left bottom}
@@ -45,4 +45,5 @@
 .artist-hero .art-sticker em{font-size:23px}
 .artist-hero .art-sticker>div{padding-top:11px}
 @media(max-width:760px){.artist-hero .art-sticker{top:auto;bottom:35px}.artist-hero .vertical-label{top:47%}}
+
 

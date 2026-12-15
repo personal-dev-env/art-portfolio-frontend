@@ -1,4 +1,4 @@
-/* The studio: warm paper, generous margins, and the artist's own visual rhythm. */
+﻿/* The studio: warm paper, generous margins, and the artist's own visual rhythm. */
 :root{background:#faf7f1;color:#203c2f}
 .section{max-width:1456px;padding:108px max(6%,calc((100% - 1126px)/2));scroll-margin-top:25px}
 .section h2,.section h3,.studio-philosophy blockquote,.studio-footer h3,.artwork-dialog h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
@@ -12,10 +12,17 @@
 .ribbon b{font-size:21px;color:#ae7554}
 .studio-story{grid-template-columns:1fr 1fr;gap:65px 90px;align-items:center}
 .story-visual{position:relative;min-width:0;height:550px;padding:0 55px 40px 16px}
-.story-portrait{height:100%;background-image:url('/images/studio-collage.png');background-size:225% 205%;background-position:100% 0;border-radius:220px 220px 3px 3px;position:relative}
+.story-portrait{height:100%;background-image:url('/images/studio-collage.webp');background-size:225% 205%;background-position:100% 0;border-radius:220px 220px 3px 3px;position:relative}
 .story-portrait:after{content:'';position:absolute;inset:-10px;border:1px solid #d8cfbe;border-radius:230px 230px 3px 3px;pointer-events:none}
+.story-portrait>img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit}
+.artist-credentials{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #dcded0;border-radius:4px;background:#f1f0e6;padding:28px 30px;gap:25px}
+.artist-credentials>div{display:flex;flex-direction:column;gap:9px;border-right:1px solid #d8dccb;padding-right:20px}
+.artist-credentials>div:last-child{border:0;padding:0}
+.artist-credentials strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:500;color:#a86b49;line-height:1}
+.artist-credentials span{font-size:7px;letter-spacing:1.3px;color:#747b67;line-height:1.8}
+@media(max-width:640px){.artist-credentials{padding:22px 19px;gap:15px}.artist-credentials>div{padding-right:10px}.artist-credentials strong{font-size:26px}.artist-credentials span{font-size:6px;letter-spacing:.5px}}
 .image-side-note{position:absolute;writing-mode:vertical-rl;transform:rotate(180deg);left:-16px;top:110px;font-size:8px;letter-spacing:2px;color:#777665}
-.story-detail{position:absolute;right:0;bottom:0;width:200px;height:215px;background-image:url('/images/studio-collage.png');background-size:210% 215%;background-position:0 100%;border:9px solid #faf7f1;box-shadow:0 6px 18px #5c472719;transform:rotate(5deg)}
+.story-detail{position:absolute;right:0;bottom:0;width:200px;height:215px;background-image:url('/images/studio-collage.webp');background-size:210% 215%;background-position:0 100%;border:9px solid #faf7f1;box-shadow:0 6px 18px #5c472719;transform:rotate(5deg)}
 .story-image-caption{position:absolute;bottom:10px;left:18px;font-size:10px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#77745e}
 .studio-story .story-copy>p:not(.eyebrow){font-size:13px;line-height:1.95;color:#6b6c5f;max-width:450px}
 .studio-story .story-copy .story-lead{font-size:16px;line-height:1.7;color:#334d3e;margin-top:0}
@@ -155,3 +162,4 @@
 @media(max-width:440px){.section h2{font-size:42px}.section .eyebrow{font-size:8px;letter-spacing:1.3px}.story-visual{height:410px;padding-right:35px}.story-detail{width:145px;height:165px}.story-image-caption{font-size:9px;bottom:12px;max-width:150px}.creative-process{gap:15px}.creative-process h3{font-size:22px}.studio-classes .class-card{display:flex;min-height:0}.studio-classes .card-image{height:235px;min-height:0}.studio-classes .card-image>span{left:18px;bottom:16px;font-size:8px;padding:8px 12px}.studio-classes .card-body{padding:24px 24px 0}.studio-classes .card-body h3{font-size:33px}.studio-classes .card-body>p:not(.eyebrow){font-size:12px}.class-enquire{font-size:12px;padding:15px 0}.class-schedule{font-size:10px}.class-footnote p{max-width:230px}.studio-gallery .gallery-grid{gap:25px 14px}.artwork-preview,.studio-gallery figure:nth-child(3n+2) .artwork-preview{height:205px}.studio-gallery figcaption h3{font-size:21px}.studio-philosophy blockquote{font-size:28px}.inquiry-card{padding:25px 22px}.form-heading h3{font-size:28px}.form-row{grid-template-columns:1fr;gap:0}.inquiry-card input,.inquiry-card textarea,.inquiry-card select{font-size:12px}.gallery-footer{display:block}.gallery-footer>span{max-width:none;display:block;margin-bottom:17px}}
 @media(hover:none){.artwork-view{opacity:1;transform:none;background:#faf7f1dd;font-size:9px;padding:7px 10px}.studio-gallery figure:hover img{transform:none}}
 @media(prefers-reduced-motion:reduce){.class-card,.class-enquire>span,.artwork-view,.artwork-preview img{transition:none}}
+
