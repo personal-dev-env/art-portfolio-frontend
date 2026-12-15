@@ -1,0 +1,48 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');
+/* Artist portfolio masthead and studio collage. */
+.portfolio-header{max-width:none;min-height:101px;padding:25px max(6%,calc((100vw - 1126px)/2));gap:45px;background:#faf7f1;border-bottom:1px solid #e8e2d7}
+.artist-brand{flex-shrink:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:22px;letter-spacing:1.6px;line-height:1.3;color:#203c2f}
+.artist-brand small{display:block;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:400;letter-spacing:1.3px;margin-top:5px;color:#64645b}
+.portfolio-header nav{flex:1;justify-content:space-between;margin-left:14%;gap:30px;color:#172c22}
+.nav-pages,.nav-contact{display:flex;align-items:center;gap:32px;white-space:nowrap}
+.portfolio-header .button,.artist-hero .button{border-radius:40px;background:#1e3c2e;font-size:13px;padding:12px 22px;gap:14px;height:44px;min-height:44px}
+.portfolio-header .button:hover,.artist-hero .button:hover{background:#365742}
+.artist-hero{max-width:none;padding:70px max(6%,calc((100vw - 1126px)/2)) 0;grid-template-columns:minmax(0,550fr) minmax(0,526fr);gap:50px;align-items:start;overflow:hidden;background:radial-gradient(ellipse at 70% 55%,#f7f1e64d,transparent 65%),#faf7f1;min-height:650px}
+.artist-hero .hero-copy{position:relative;z-index:1;padding-top:0}
+.artist-hero .eyebrow{display:flex;align-items:center;gap:11px;font-size:11px;letter-spacing:1.25px;font-weight:400;color:#605e55;margin:0 0 30px;white-space:nowrap}
+.paint-stroke{width:56px;height:15px;flex-shrink:0;color:#b86643}
+.artist-hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(45px,5.5vw,80px);line-height:.98;letter-spacing:-2.7px;color:#20382c;margin:0 0 17px}
+.artist-hero h1 em{display:inline-block;color:#b45e3e;line-height:1.1}
+.artist-hero .intro{max-width:460px;font-size:14px;line-height:1.72;color:#4e5048;margin:0}
+.artist-hero .hero-actions{margin-top:31px;gap:23px}
+.artist-hero .text-link{border:0;padding:10px 0;font-size:13px;gap:12px;color:#172e23}
+.artist-hero .hero-art{height:640px;margin:2px 0 0;isolation:isolate}
+.arched-frame{height:100%;padding:13px;border:1.5px solid #d8cfbe;border-radius:270px 270px 0 0;position:relative;z-index:1}
+.studio-collage{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:47% 53%;gap:6px;border-radius:255px 255px 0 0;overflow:hidden;background:#faf7f1}
+.studio-collage img{min-width:0;min-height:0;filter:saturate(.8);object-fit:cover}
+.studio-collage .collage-brushes{object-position:40% center}
+.studio-collage .collage-studio{height:calc(100% + 40px);object-position:center}
+.studio-collage .collage-class{margin-top:40px;height:calc(100% - 40px)}
+.artist-hero .vertical-label{right:-23px;top:280px;font-size:9px;letter-spacing:2px;color:#605c50}
+.artist-hero .art-sticker{z-index:2;left:-43px;top:350px;bottom:auto;width:136px;height:136px;background:#f3ead8;border:6px solid #f8f2e5;box-shadow:0 0 0 1px #e7dece,0 7px 15px #59472c20;transform:rotate(-13deg);font-size:20px;line-height:1.12;text-align:center}
+.artist-hero .art-sticker>div{width:100%;height:100%;border:1px solid #cdbda1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;display:block;padding-top:13px}
+.artist-hero .art-sticker em{font-size:20px;color:#ae6a4a}
+.artist-hero .art-sticker span{display:block;font-size:23px;margin-top:3px}
+.watercolour-wash{position:absolute;z-index:0;top:-8px;right:-45px;width:205px;height:230px;opacity:.65;filter:blur(3px);background:radial-gradient(ellipse at 62% 67%,#c87a5b65 0 19%,transparent 48%),radial-gradient(ellipse at 58% 24%,#e7bb5e80 0 17%,transparent 45%),radial-gradient(ellipse at 26% 26%,#e7c47e66 0 15%,transparent 43%),radial-gradient(ellipse at 75% 49%,#b66b4055 0 20%,transparent 41%);border-radius:43% 57% 38% 62% / 39% 44% 56% 61%}
+
+@media(max-width:1100px){.portfolio-header nav{margin-left:0}.nav-pages,.nav-contact{gap:20px}.portfolio-header{gap:25px}.artist-brand{font-size:19px}.artist-hero{gap:35px}.artist-hero h1{font-size:clamp(40px,4.9vw,58px)}.artist-hero .eyebrow{font-size:9px;letter-spacing:1px}.intro-break{display:none}.artist-hero .hero-art{height:550px}.artist-hero .art-sticker{left:-27px;width:120px;height:120px;bottom:90px;font-size:18px}.artist-hero .art-sticker em{font-size:18px}.artist-hero .art-sticker>div{padding-top:8px}}
+@media(max-width:760px){.portfolio-header{min-height:88px;padding:22px 6%}.portfolio-header .menu-toggle{display:block}.portfolio-header nav{display:none;top:88px;margin:0;z-index:5}.portfolio-header nav.open{display:flex;flex-direction:column;align-items:stretch;gap:24px}.nav-pages,.nav-contact{justify-content:space-between;gap:15px}.artist-hero{padding:45px 6% 0;grid-template-columns:1fr;gap:42px;min-height:0}.artist-hero h1{font-size:clamp(40px,8vw,61px);letter-spacing:-1.8px;max-width:600px}.artist-hero .eyebrow{white-space:normal;font-size:9px;margin-bottom:25px}.artist-hero .intro{font-size:13px;max-width:440px}.artist-hero .hero-actions{margin-top:25px}.artist-hero .hero-art{height:540px;width:calc(100% - 35px);max-width:480px;margin:0 auto}.artist-hero .art-sticker{left:-20px;bottom:45px}.artist-hero .vertical-label{right:-20px;font-size:8px}.watercolour-wash{right:-20px;width:170px}.portfolio-header{position:relative}}
+@media(max-width:380px){.artist-brand{font-size:17px}.artist-hero h1{font-size:37px}.artist-hero .hero-art{height:460px}.artist-hero .hero-actions{gap:18px}.artist-hero .button{padding:14px 17px;font-size:12px}.nav-pages{font-size:12px}}
+.studio-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:6px;position:relative}
+.collage-column{min-width:0;display:grid;grid-template-rows:40% 60%;gap:6px}
+.collage-column:nth-child(2){grid-template-rows:47% 53%}
+.collage-tile{background-image:url('/images/studio-collage.png');background-repeat:no-repeat;background-size:200% 200%;min-height:0}
+.brushes-tile{background-position:left top}
+.artist-tile{background-position:right top}
+.landscape-tile{background-position:left bottom}
+.lesson-tile{background-position:right bottom}
+.artist-hero .art-sticker{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px;line-height:.98}
+.artist-hero .art-sticker em{font-size:23px}
+.artist-hero .art-sticker>div{padding-top:11px}
+@media(max-width:760px){.artist-hero .art-sticker{top:auto;bottom:35px}.artist-hero .vertical-label{top:47%}}
+
